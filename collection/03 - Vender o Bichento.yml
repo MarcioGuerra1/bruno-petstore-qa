@@ -1,0 +1,52 @@
+info:
+  name: 03 - Vender o Bichento
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/store/order"
+  body:
+    type: json
+    data: |-
+      {
+        "id": {{order_id}},
+        "petId": {{pet_id}},
+        "quantity": 1,
+        "shipDate": "2026-12-28T12:00:00.000Z",
+        "status": "placed",
+        "complete": true
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const resposta = res.getBody();
+        const orderId = Number(bru.getCollectionVar("order_id"));
+        const petId = Number(bru.getCollectionVar("pet_id"));
+
+        test("Status code 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Id do pedido correto", function () {
+          expect(resposta.id).to.eql(orderId);
+        });
+
+        test("Animal vendido e o Bichento", function () {
+          expect(resposta.petId).to.eql(petId);
+        });
+
+        test("Quantidade 1, status placed e pedido completo", function () {
+          expect(resposta.quantity).to.eql(1);
+          expect(resposta.status).to.eql("placed");
+          expect(resposta.complete).to.eql(true);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

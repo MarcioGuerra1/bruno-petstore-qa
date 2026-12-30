@@ -1,0 +1,26 @@
+opencollection: 1.0.0
+
+info:
+  name: PetStore - Venda do Bichento
+  version: "1"
+
+request:
+  variables:
+    - name: base_url
+      value: https://petstore.swagger.io/v2
+    - name: pet_id
+      value: "22122026"
+    - name: username
+      value: hermione.granger
+    - name: order_id
+      value: "7"
+    - name: pet_id_inexistente
+      value: "2312202699"
+    - name: order_id_inexistente
+      value: "8"
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

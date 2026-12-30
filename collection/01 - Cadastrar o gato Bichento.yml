@@ -1,0 +1,53 @@
+info:
+  name: 01 - Cadastrar o gato Bichento
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/pet"
+  body:
+    type: json
+    data: |-
+      {
+        "id": {{pet_id}},
+        "category": {
+          "id": 1,
+          "name": "gato"
+        },
+        "name": "Bichento",
+        "photoUrls": [],
+        "tags": [],
+        "status": "available"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const resposta = res.getBody();
+        const petId = Number(bru.getCollectionVar("pet_id"));
+
+        test("Status code 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Id do animal correto", function () {
+          expect(resposta.id).to.eql(petId);
+        });
+
+        test("Nome Bichento e categoria gato", function () {
+          expect(resposta.name).to.eql("Bichento");
+          expect(resposta.category.name).to.eql("gato");
+        });
+
+        test("Status do animal: available", function () {
+          expect(resposta.status).to.eql("available");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,38 @@
+info:
+  name: 04 - Consultar o Bichento apos a venda
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_url}}/pet/{{pet_id}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const resposta = res.getBody();
+        const petId = Number(bru.getCollectionVar("pet_id"));
+
+        test("Status code 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Id do animal correto", function () {
+          expect(resposta.id).to.eql(petId);
+        });
+
+        test("Nome do animal: Bichento", function () {
+          expect(resposta.name).to.eql("Bichento");
+        });
+
+        test("Comportamento atual: status continua available", function () {
+          expect(resposta.status).to.eql("available");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

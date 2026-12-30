@@ -1,0 +1,46 @@
+info:
+  name: 02 - Cadastrar a usuaria Hermione Granger
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/user"
+  body:
+    type: json
+    data: |-
+      {
+        "id": 22122027,
+        "username": "{{username}}",
+        "firstName": "Hermione",
+        "lastName": "Granger",
+        "email": "hermione.granger@example.com",
+        "password": "senha-ficticia",
+        "phone": "11900000000",
+        "userStatus": 1
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const resposta = res.getBody();
+
+        test("Status code 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Code 200 no corpo da resposta", function () {
+          expect(resposta.code).to.eql(200);
+        });
+
+        test("Message traz o id da usuaria", function () {
+          expect(resposta.message).to.eql("22122027");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,13 @@
+{
+  "name": "bruno-petstore-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes da API PetStore com Bruno",
+  "scripts": {
+    "test": "cd collection && bru run",
+    "relatorio": "cd collection && bru run --reporter-html ../relatorio.html"
+  },
+  "devDependencies": {
+    "@usebruno/cli": "4.4.0"
+  }
+}

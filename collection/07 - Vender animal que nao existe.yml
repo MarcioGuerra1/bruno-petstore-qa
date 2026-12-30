@@ -1,0 +1,43 @@
+info:
+  name: 07 - Vender animal que nao existe
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{base_url}}/store/order"
+  body:
+    type: json
+    data: |-
+      {
+        "id": {{order_id_inexistente}},
+        "petId": {{pet_id_inexistente}},
+        "quantity": 1,
+        "shipDate": "2026-12-28T12:00:00.000Z",
+        "status": "placed",
+        "complete": true
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const resposta = res.getBody();
+        const petId = Number(bru.getCollectionVar("pet_id_inexistente"));
+
+        // O ideal seria a API recusar este pedido.
+        // O teste registra o comportamento atual: ela aceita.
+        test("Comportamento atual: pedido aceito com status 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Pedido criado para o animal inexistente", function () {
+          expect(resposta.petId).to.eql(petId);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
